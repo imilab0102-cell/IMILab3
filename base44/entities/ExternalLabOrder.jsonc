@@ -1,0 +1,83 @@
+{
+  "name": "ExternalLabOrder",
+  "type": "object",
+  "properties": {
+    "order_date": {
+      "type": "string",
+      "format": "date",
+      "description": "\u0414\u0430\u0442\u0430 \u0437\u0430\u043c\u043e\u0432\u043b\u0435\u043d\u043d\u044f"
+    },
+    "provider_id": {
+      "type": "string",
+      "description": "ID \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0456\u0457 / \u0442\u0435\u0445\u043d\u0456\u043a\u0430"
+    },
+    "lab_name": {
+      "type": "string",
+      "description": "\u041d\u0430\u0437\u0432\u0430 \u0437\u043e\u0432\u043d\u0456\u0448\u043d\u044c\u043e\u0457 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0456\u0457 / \u0442\u0435\u0445\u043d\u0456\u043a\u0430"
+    },
+    "patient_name": {
+      "type": "string",
+      "description": "\u041f\u0430\u0446\u0456\u0454\u043d\u0442"
+    },
+    "clinic_name": {
+      "type": "string",
+      "description": "\u041a\u043b\u0456\u043d\u0456\u043a\u0430"
+    },
+    "notes": {
+      "type": "string",
+      "description": "\u041f\u0440\u0438\u043c\u0456\u0442\u043a\u0438"
+    },
+    "items": {
+      "type": "array",
+      "description": "\u041f\u043e\u0441\u043b\u0443\u0433\u0438",
+      "items": {
+        "type": "object",
+        "properties": {
+          "price_item_id": {
+            "type": "string"
+          },
+          "service_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "\u0417\u0430\u0433\u0430\u043b\u044c\u043d\u0430 \u0441\u0443\u043c\u0430"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "\u041e\u043f\u043b\u0430\u0447\u0435\u043d\u043e",
+        "\u0427\u0430\u0441\u0442\u043a\u043e\u0432\u043e",
+        "\u0411\u043e\u0440\u0433"
+      ],
+      "default": "\u0411\u043e\u0440\u0433",
+      "description": "\u0421\u0442\u0430\u0442\u0443\u0441 \u043e\u043f\u043b\u0430\u0442\u0438"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "\u0412 \u0440\u043e\u0431\u043e\u0442\u0456",
+        "\u0413\u043e\u0442\u043e\u0432\u043e",
+        "\u0412\u0456\u0434\u043c\u0456\u043d\u0435\u043d\u043e"
+      ],
+      "default": "\u0412 \u0440\u043e\u0431\u043e\u0442\u0456",
+      "description": "\u0421\u0442\u0430\u0442\u0443\u0441 \u0437\u0430\u043c\u043e\u0432\u043b\u0435\u043d\u043d\u044f"
+    }
+  },
+  "required": [
+    "provider_id",
+    "order_date"
+  ]
+}
